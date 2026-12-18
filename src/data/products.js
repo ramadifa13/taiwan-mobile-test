@@ -1,10 +1,10 @@
 export const products = [
-  { id: 1, name: 'Earbud Nirkabel', detail: 'Audio · Putih', price: 2999, icon: '◉', tone: 'lavender' },
-  { id: 2, name: 'Jam Tangan Pintar', detail: 'Wearable · Hitam', price: 8999, icon: '◷', tone: 'sand' },
-  { id: 3, name: 'Pengisi Daya Portabel', detail: 'Aksesori · Biru', price: 1299, icon: '▰', tone: 'blue' },
-  { id: 4, name: 'Mouse Nirkabel', detail: 'Periferal · Putih', price: 899, icon: '◖', tone: 'peach' },
-  { id: 5, name: 'Keyboard Mekanis', detail: 'Periferal · Krem', price: 3999, icon: '▦', tone: 'sage' },
-  { id: 6, name: 'Kamera Web', detail: 'Video · Hitam', price: 2199, icon: '◎', tone: 'rose' },
-  { id: 7, name: 'USB Flash Drive', detail: 'Penyimpanan · Perak', price: 599, icon: '⌁', tone: 'yellow' },
-  { id: 8, name: 'Speaker Desktop', detail: 'Audio · Koral', price: 1599, icon: '◖', tone: 'mint' },
+  { id: 1, name: '無線藍牙耳機', price: 2999, image: 'earphones.jpg', icon: '◉' },
+  { id: 2, name: '智慧手錶', price: 8999, image: 'smartwatch.jpg', icon: '◷' },
+  { id: 3, name: '便攜式充電器', price: 1299, image: 'powerbank.jpg', icon: '▰' },
+  { id: 4, name: '無線滑鼠', price: 899, image: 'mouse.jpg', icon: '◖' },
+  { id: 5, name: '機械鍵盤', price: 3999, image: 'keyboard.jpg', icon: '▦' },
+  { id: 6, name: '網路攝影機', price: 2199, image: 'webcam.jpg', icon: '◎' },
+  { id: 7, name: 'USB隨身碟', price: 599, image: 'usb.jpg', icon: '⌁' },
+  { id: 8, name: '桌面擴音器', price: 1599, image: 'speaker.jpg', icon: '◖' },
 ]

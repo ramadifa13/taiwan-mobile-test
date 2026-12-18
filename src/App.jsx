@@ -7,7 +7,7 @@ import ConfirmModal from './components/ConfirmModal.jsx'
 import Toast from './components/Toast.jsx'
 import './App.css'
 
-const currency = (value) => new Intl.NumberFormat('id-ID').format(value)
+const currency = (value) => new Intl.NumberFormat('en-US').format(value)
 
 export default function App() {
   const { cart, itemCount, total, add, updateQuantity, remove, clear } = useCart()
@@ -19,7 +19,7 @@ export default function App() {
 
   function addProduct(product) {
     add(product)
-    setToast(`${product.name} ditambahkan ke keranjang`)
+    setToast(`已將「${product.name}」加入購物車`)
   }
 
   function confirmDialog() {
@@ -27,37 +27,24 @@ export default function App() {
     if (dialog?.type === 'checkout') {
       clear()
       setCartOpen(false)
-      setToast('Pesanan berhasil dikonfirmasi. Terima kasih!')
+      setToast('結帳成功！感謝您的購買。')
     }
     setDialog(null)
   }
 
   return (
-    <main className="store-shell">
-      <header className="topbar">
-        <a className="brand" href="#home" aria-label="Beranda Toko Pilihan"><span className="brand-mark">P</span><span>Toko<span className="brand-light">Pilihan</span></span></a>
-        <p className="header-note">Produk pilihan untuk keseharianmu</p>
-        <button className="cart-trigger" onClick={() => setCartOpen(true)} aria-label={`Buka keranjang, ${itemCount} item`}>
-          <span aria-hidden="true">♧</span><span className="cart-label">Keranjang</span><span className="cart-count">{itemCount}</span>
+    <main className="container">
+      <header className="header">
+        <h1>精品商店</h1>
+        <button className="cart-icon" onClick={() => setCartOpen(true)} aria-label={`購物車，共 ${itemCount} 件商品`}>
+          🛒 購物車<span className="cart-count">{itemCount}</span>
         </button>
       </header>
-
-      <section className="hero" id="home">
-        <div className="hero-copy"><span className="eyebrow">KOLEKSI PILIHAN</span><h1>Barang bagus,<br /><em>hari lebih baik.</em></h1><p>Temukan perangkat andalan yang bikin keseharian terasa lebih mudah.</p><a className="hero-link" href="#catalog">Jelajahi koleksi <span aria-hidden="true">↓</span></a></div>
-        <div className="hero-art" aria-hidden="true"><div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/><div className="art-disc"><span>✳</span></div><div className="art-label">PILIHAN<br />MINGGU INI</div><div className="art-star">✦</div></div>
-        <div className="hero-index">01 <span /> 08</div>
-      </section>
-
-      <section className="catalog" id="catalog">
-        <div className="section-heading"><div><span className="eyebrow">DIPILIH DENGAN CERMAT</span><h2>Temukan favoritmu<span>.</span></h2></div><label className="search-box"><span aria-hidden="true">⌕</span><input aria-label="Cari produk" placeholder="Cari produk..." value={query} onChange={(event) => setQuery(event.target.value)} /><kbd>⌘ K</kbd></label></div>
-        <div className="catalog-meta"><span>{query ? `HASIL PENCARIAN` : 'SEMUA PRODUK'}</span><span>{filtered.length.toString().padStart(2, '0')} PRODUK</span></div>
-        <ProductGrid products={filtered} onAdd={addProduct} currency={currency} />
-        {filtered.length === 0 && <p className="empty-search">Produk tidak ditemukan. Coba kata kunci lain.</p>}
-      </section>
-      <footer className="site-footer"><a className="brand footer-brand" href="#home"><span className="brand-mark">P</span><span>Toko<span className="brand-light">Pilihan</span></span></a><span>Dipilih dengan baik. Dibuat untuk sehari-hari.</span><span>© 2026 TOKO PILIHAN</span></footer>
-
+      <div className="search-row"><label className="search-box"><span aria-hidden="true">⌕</span><input aria-label="搜尋商品" placeholder="搜尋商品..." value={query} onChange={(event) => setQuery(event.target.value)} />{query && <button onClick={() => setQuery('')} aria-label="清除搜尋">×</button>}</label><span className="result-count">{filtered.length} 件商品</span></div>
+      <ProductGrid products={filtered} onAdd={addProduct} currency={currency} />
+      {filtered.length === 0 && <p className="empty-search">找不到符合的商品</p>}
       <CartSidebar open={cartOpen} onClose={() => setCartOpen(false)} cart={cart} count={itemCount} total={total} currency={currency} onQuantity={updateQuantity} onRemove={(product) => setDialog({ type: 'remove', product })} onCheckout={() => setDialog({ type: 'checkout' })} />
-      {dialog && <ConfirmModal title={dialog.type === 'checkout' ? 'Konfirmasi checkout' : 'Hapus item?'} message={dialog.type === 'checkout' ? `Lanjutkan pesanan ${itemCount} item dengan total NT$ ${currency(total)}?` : `Hapus ${dialog.product.name} dari keranjang?`} confirmLabel={dialog.type === 'checkout' ? 'Ya, checkout' : 'Ya, hapus'} onCancel={() => setDialog(null)} onConfirm={confirmDialog} />}
+      {dialog && <ConfirmModal title={dialog.type === 'checkout' ? '確認結帳' : '確認移除商品'} message={dialog.type === 'checkout' ? `購物車共有 ${itemCount} 件商品，總金額為 NT$ ${currency(total)}。確定結帳嗎？` : `確定要從購物車移除「${dialog.product.name}」嗎？`} confirmLabel={dialog.type === 'checkout' ? '確認結帳' : '移除商品'} onCancel={() => setDialog(null)} onConfirm={confirmDialog} />}
       <Toast message={toast} onDismiss={() => setToast('')} />
     </main>
   )
