@@ -1,0 +1,9 @@
+export default function CartSidebar({ open, onClose, cart, count, total, currency, onQuantity, onRemove, onCheckout }) {
+  return <><button className={`drawer-backdrop ${open ? 'visible' : ''}`} aria-label="Tutup keranjang" onClick={onClose} tabIndex={open ? 0 : -1} /><aside className={`cart-sidebar ${open ? 'open' : ''}`} aria-hidden={!open}>
+    <div className="cart-header"><div><span className="eyebrow">PILIHANMU</span><h2>Keranjang <span>({count})</span></h2></div><button className="close-cart" onClick={onClose} aria-label="Tutup">×</button></div>
+    <div className="cart-items">{cart.length === 0 ? <div className="cart-empty"><span>↗</span><h3>Keranjangmu masih kosong.</h3><p>Barang bagus sedang menunggu untuk ditemukan.</p><button onClick={onClose}>Lihat koleksi</button></div> : cart.map(({ product, quantity }) => <article className="cart-item" key={product.id}>
+      <div className={`cart-item-art tone-${product.tone}`} aria-hidden="true">{product.icon}</div><div className="cart-item-details"><span className="product-detail">{product.detail}</span><h3>{product.name}</h3><span className="cart-item-price">NT$ {currency(product.price)}</span><div className="quantity-controls"><button onClick={() => onQuantity(product.id, -1)} aria-label={`Kurangi ${product.name}`}>−</button><span>{quantity}</span><button onClick={() => onQuantity(product.id, 1)} aria-label={`Tambah ${product.name}`}>+</button></div></div><button className="remove-item" onClick={() => onRemove(product)} aria-label={`Hapus ${product.name}`}>×</button>
+    </article>)}</div>
+    <div className="cart-total"><div className="total-row"><span>Subtotal</span><span>NT$ {currency(total)}</span></div><p>Ongkos kirim dihitung saat pembayaran.</p><button className="checkout-btn" disabled={!cart.length} onClick={onCheckout}>Lanjut ke checkout <span>↗</span></button><div className="secure-note">✳ &nbsp; PEMBAYARAN AMAN & TERLINDUNGI</div></div>
+  </aside></>
+}

@@ -1,0 +1,3 @@
+export default function ConfirmModal({ title, message, confirmLabel, onCancel, onConfirm }) {
+  return <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onCancel() }}><section className="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title"><span className="modal-mark">✳</span><span className="eyebrow">TOKO PILIHAN</span><h2 id="confirm-title">{title}</h2><p>{message}</p><div className="modal-actions"><button className="modal-cancel" onClick={onCancel}>Batal</button><button className="modal-confirm" onClick={onConfirm}>{confirmLabel}</button></div></section></div>
+}
